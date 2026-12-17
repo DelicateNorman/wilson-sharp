@@ -1,0 +1,25 @@
+Local interval checks only; no platform checking program.
+
+$ python3 -B constants.py
+central lower [1.0203726701835875878 +/- 3.26e-20] upper [1.0203726701864508176 +/- 3.83e-20]
+energy excess [2.533710711e-12 +/- 2.79e-22] density sums [1.7956717e-7 +/- 1.74e-15] [8.1411931e-7 +/- 3.61e-15] [2.5918648e-6 +/- 1.54e-14]
+scale vHv [0.341605510 +/- 3e-14] quadratic [-0.3105087168 +/- 2.21e-11] residual^2 [0.004087736827 +/- 1.30e-13]
+outer |s| >= .008092 above 1.020373; 12 nodes, least margin [1.065134178e-5 +/- 1.16e-15]
+
+$ python3 -B direct.py
+direct balanced [1.020372670183587587833 +/- 4.66e-22] [1.020372670186450817562 +/- 2.24e-22] second weight [2.59186478470e-6 +/- 3.10e-18]
+direct scale [-0.310508716777947 +/- 3.67e-16] [0.00408773682712951 +/- 2.00e-18]
+12 outer nodes; least scaled margin [1.0650796880654e-5 +/- 1.37e-19]
+
+$ python3 -B certify.py candidate.json 18 1536
+lower [1.02037267018399506699693058985331 +/- 3.53e-33] upper [1.02037267018399506703228145377207 +/- 7.24e-34]
+window form error [3.79177084180e-10 +/- 4.22e-22]
+m, r^2, eta, tau, tail: [1.02037267018 +/- 4.00e-12] [7.47118830058e-21 +/- 6.75e-34] [9.63587878474e-12 +/- 2.26e-24] [6.40783446567e-11 +/- 2.60e-23] [5.52894858452e-69 +/- 4.92e-81]
+
+$ python3 -B bargmann.py
+independent bounds [1.02037267018399506699728957 +/- 4.58e-27] [1.02037267018399506701477115 +/- 2.65e-27]
+variance [7.47118830058067e-21 +/- 3.52e-36] weighted defect [6.40783446567e-11 +/- 2.60e-23]
+
+$ python3 -B controls.py
+14 invalid or inadequate trials rejected; Gaussian gives only a broad interval
+rational bootstrap, gap, response and scale margins OK
